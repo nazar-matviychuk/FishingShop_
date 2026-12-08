@@ -107,8 +107,9 @@ document.title='Магазини — FishShop';
 const shops=[['Київ',[50.4501,30.5234],'Головний магазин: найбільший вибір фідерів і спінінгів'],['Львів',[49.8397,24.0297],'Затишна точка поруч із центром'],['Дніпро',[48.4647,35.0462],'Поплавки та снасті на будь-який бюджет']];
 app.innerHTML=`<h1>Наші магазини</h1><div class="mapw"><div class="shops">${shops.map((s,i)=>`<button data-s="${i}"><b>${s[0]}</b><br><span class="mut">${s[2]}</span><br><span class="mut">Пн–Сб 08:00–18:00</span></button>`).join('')}</div><div id="map"></div></div>`;
 if(!window.L){$('#map').innerHTML='<div class="empty">Карта недоступна без інтернету</div>';return}
-const m=L.map('map').setView([49,31],6);L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap, © CARTO'}).addTo(m);
+const m=L.map('map').setView([49,31],6);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
 setTimeout(()=>m.invalidateSize(),200);const mk=shops.map(s=>L.marker(s[1]).addTo(m).bindPopup(`<b>FishShop ${s[0]}</b><br>${s[2]}`));
 $$('[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;m.flyTo(shops[i][1],12);mk[i].openPopup()})}
 
 shell();badges();({home,catalog,product,cart:cartPage,map:mapPage})[page]();
+
