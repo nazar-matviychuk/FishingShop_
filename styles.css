@@ -75,3 +75,9 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}dialog input{paddi
 #toast.on{opacity:1}
 @media(max-width:800px){.hero,.pp,.cart,.shop,.mapw{grid-template-columns:1fr}.hero{padding:28px}.hero .bob{display:none}.tiles,.perks{grid-template-columns:1fr 1fr}.line{grid-template-columns:60px 1fr auto}.line .tot2,.line .x{grid-column:auto}aside{position:static}.cats{overflow-x:auto;flex-wrap:nowrap}.hd{padding:10px 14px}main{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#sm{height:68vh;border-radius:var(--r);border:1px solid var(--ln);margin-top:10px;z-index:0}
+.sp{min-width:230px}.sp h3{margin:0 0 4px}.tg{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;margin:0 4px 4px 0}
+.sp .btn{width:100%;padding:8px;margin:6px 0}.sp form{display:flex;gap:4px}.sp input{flex:1;padding:6px;border:1px solid var(--ln);border-radius:6px}.cm{max-height:100px;overflow:auto}.cm p{margin:4px 0}
+dialog form{display:grid;gap:10px}dialog textarea,dialog select{padding:9px;border:1px solid var(--ln);border-radius:8px;width:100%;font:inherit}
+input[type=checkbox]{width:auto!important}.fl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.fl label{display:flex;gap:4px;align-items:center}
+.err{color:#c0262d;margin:0;min-height:1em}#sf,#pf{width:min(460px,94vw)}
