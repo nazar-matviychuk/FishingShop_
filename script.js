@@ -15,7 +15,7 @@ $('#hdr').innerHTML=`<div class="top">Безкоштовна доставка в
 <header class="hd"><a class="logo" href="index.html">🎣 FishShop</a>
 <form class="search" action="catalog.html"><input name="q" placeholder="Шукайте котушки, вудилища, гачки…" autocomplete="off" value="${esc(qs.get('q')||'')}"><button>Знайти</button><div id="sug"></div></form>
 <nav class="acts"><button class="chip" id="balBtn">💳 <span id="balance">0</span> ₴ +</button><a href="catalog.html?fav=1">♥ <span id="favN"></span></a><a href="cart.html">🛒 <span id="cartN"></span></a></nav></header>
-<nav class="cats">${Object.entries(T).map(([t,n])=>`<div class="dd"><a href="catalog.html?t=${t}">${n}</a><div>${Object.entries(K).map(([k,kn])=>`<a href="catalog.html?t=${t}&k=${k}">${kn}</a>`).join('')}</div></div>`).join('')}<a href="map.html">📍 Магазини</a><a class="sale" href="catalog.html?sale=1">🔥 Акції</a></nav>
+<nav class="cats">${Object.entries(T).map(([t,n])=>`<div class="dd"><a href="catalog.html?t=${t}">${n}</a><div>${Object.entries(K).map(([k,kn])=>`<a href="catalog.html?t=${t}&k=${k}">${kn}</a>`).join('')}</div></div>`).join('')}<a href="spots.html">🐟 Кльов</a><a href="map.html">📍 Магазини</a><a class="sale" href="catalog.html?sale=1">🔥 Акції</a></nav>
 <dialog id="topup"><h2>Поповнити баланс</h2><div class="row">${[500,1000,5000].map(n=>`<button class="btn alt" data-top="${n}">+${n} ₴</button>`).join('')}</div><input id="topAmt" type="number" min="1" placeholder="Інша сума, ₴"><div class="row"><button class="btn" data-top="custom">Поповнити</button><button class="btn alt" data-top="0">Закрити</button></div></dialog><div id="toast"></div>`;
 $('#ftr').innerHTML=`<footer><div class="fc"><div><b>🎣 FishShop</b><p>📞 +380 (67) 123-45-67</p><p>📧 fishshop@example.com</p><p>🕐 Пн–Сб: 08:00–18:00</p></div><div><p>Промокоди: FISH10 (−10%), KARP5 (−5%)</p><p><a href="#">Instagram</a><a href="#">Facebook</a></p></div></div></footer>`;
 const inp=$('.search input');
@@ -111,5 +111,4 @@ const m=L.map('map').setView([49,31],6);L.tileLayer('https://tile.openstreetmap.
 setTimeout(()=>m.invalidateSize(),200);const mk=shops.map(s=>L.marker(s[1]).addTo(m).bindPopup(`<b>FishShop ${s[0]}</b><br>${s[2]}`));
 $$('[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;m.flyTo(shops[i][1],12);mk[i].openPopup()})}
 
-shell();badges();({home,catalog,product,cart:cartPage,map:mapPage})[page]();
-
+shell();badges();({home,catalog,product,cart:cartPage,map:mapPage,spots(){}})[page]();
